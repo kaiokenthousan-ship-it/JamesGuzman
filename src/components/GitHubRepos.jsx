@@ -18,10 +18,11 @@ function RepoCard({ name, description, html_url, language, stargazers_count }) {
 // Optional bonus: live data from the GitHub REST API with loading / error states
 export default function GitHubRepos() {
   const [repos, setRepos] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(Boolean(profile.github))
   const [error, setError] = useState(null)
 
   useEffect(() => {
+    if (!profile.github) return undefined
     const controller = new AbortController()
     async function load() {
       try {
@@ -37,6 +38,8 @@ export default function GitHubRepos() {
     load()
     return () => controller.abort()
   }, [])
+
+  if (!profile.github) return null
 
   return (
     <section id="github" className="bg-slate-50 py-16 dark:bg-slate-900/50">

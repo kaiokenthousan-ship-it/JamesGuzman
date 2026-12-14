@@ -26,7 +26,7 @@ export default function ProjectModal({ project, onClose }) {
           {tags.map((tag) => <li key={tag} className="rounded-md bg-slate-100 px-2 py-1 text-xs dark:bg-slate-800">{tag}</li>)}
         </ul>
         <div className="mt-6 flex flex-wrap gap-3">
-          <a href={repo} target="_blank" rel="noreferrer" className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">Source code</a>
+          {repo && <a href={repo} target="_blank" rel="noreferrer" className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">Source code</a>}
           {live && <a href={live} target="_blank" rel="noreferrer" className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">Live demo</a>}
         </div>
       </div>

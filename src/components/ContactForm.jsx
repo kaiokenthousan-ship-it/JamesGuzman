@@ -30,7 +30,9 @@ export default function ContactForm() {
     // No backend on GitHub Pages: open the visitor's email app with the message prefilled
     const subject = encodeURIComponent(`Portfolio message from ${values.name}`)
     const body = encodeURIComponent(`${values.message}\n\n— ${values.name} (${values.email})`)
-    window.location.href = `${profile.links.email}?subject=${subject}&body=${body}`
+    if (profile.links.email) {
+      window.location.href = `${profile.links.email}?subject=${subject}&body=${body}`
+    }
     setSent(true)
     setValues(initial)
   }
@@ -56,7 +58,13 @@ export default function ContactForm() {
         {errors.message && <p className="mt-1 text-sm text-red-600">{errors.message}</p>}
       </div>
       <button type="submit" className="w-full rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white transition hover:bg-brand-700 sm:w-auto">Send message</button>
-      {sent && <p className="text-sm text-green-600">Thanks! Your email app should open with the message ready to send.</p>}
+      {sent && (
+        <p className="text-sm text-green-600">
+          {profile.links.email
+            ? 'Thanks! Your email app should open with the message ready to send.'
+            : 'Thanks! Your message passed validation.'}
+        </p>
+      )}
     </form>
   )
 }
